@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gessica Sayuri Psicóloga</title>
+<meta name="description" content="Gessica Sayuri, psicóloga e neuropsicóloga infantojuvenil. Psicoterapia de crianças a partir de 5 anos e adolescentes, avaliação neuropsicológica e orientação parental.">
+<link rel="icon" href="icone-c.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE acolhedora e sóbria, para pais que procuram cuidado para o filho
+   IDEA o caderno de colagem da Gessica: papel lilás pontilhado, polaroids, fita washi, bilhetes manuscritos
+   PICTURE no topo, uma polaroid grande com a marca (lugar da foto dela) e bilhetes presos com fita
+   COLOUR papel branco e lilás, ameixa no texto, roxo da marca como cor principal, verde-água como apoio
+   TYPE DM Serif Display nos títulos, Nunito Sans no texto, Caveat nas notas à mão
+   LAYOUT laptop: texto e colagem lado a lado; celular: título, colagem, botões, tudo em uma coluna */
+:root{color-scheme:light;--bg:#fff;--papel:#F5EFF8;--ink:#2B2140;--suave:#5d5170;--roxo:#A23BDB;--roxo-esc:#5B2A9E;--azul:#5E6FC0;--verde:#1E9A8B;--verde-cl:#34C9B6;--verde-esc:#17695E;--linha:#e4d7ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);color:var(--roxo-esc)}
+h3{font-size:22px;color:var(--roxo-esc)}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,18px)}
+.pontilhado{background-color:var(--papel);background-image:radial-gradient(#d9c6e6 1.1px,transparent 1.4px);background-size:18px 18px}
+.mao{font-family:"Caveat",cursive;font-weight:500;color:var(--roxo);line-height:1.1}
+.lead{font-size:19px;color:var(--suave);max-width:60ch}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px)}
+.nav .marca img{height:46px;width:auto}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;font-weight:600}
+.nav ul a{text-decoration:none;color:var(--suave)}
+.nav ul a:hover{color:var(--roxo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-p{background:var(--roxo-esc);color:#fff}
+.btn-p:hover{background:var(--roxo)}
+.btn-s{border-color:var(--roxo-esc);color:var(--roxo-esc)}
+.btn-s:hover{background:var(--roxo-esc);color:#fff}
+.btn:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:3px solid var(--verde-cl);outline-offset:3px}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:14px}
+
+/* topo */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .ola{font-weight:700;color:var(--verde-esc);margin-bottom:12px}
+.hero h1{font-size:clamp(38px,5.4vw,60px);color:var(--roxo-esc);margin-bottom:22px}
+.hero .frase{font-size:clamp(25px,2.6vw,30px);margin:22px 0 28px;max-width:26ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.colagem{position:relative;max-width:440px;width:100%;margin:0 auto;padding:28px 18px 56px}
+.polaroid{background:#fff;padding:14px 14px 58px;box-shadow:0 14px 30px -14px rgba(43,33,64,.35),0 1px 0 var(--linha);position:relative}
+.polaroid .foto{aspect-ratio:4/5;background:linear-gradient(160deg,#A23BDB 0%,#7a5ad0 45%,#5E6FC0 70%,#34C9B6 100%);display:grid;place-items:center;overflow:hidden;position:relative}
+.polaroid .foto img{width:100%;height:100%;object-fit:cover;position:relative}
+.polaroid .leg{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:27px}
+.fita{position:absolute;width:110px;height:30px;background:rgba(52,201,182,.45);top:-12px;left:50%;margin-left:-55px;transform:rotate(-3deg)}
+.p1{transform:rotate(2.2deg)}
+.bilhete{position:absolute;background:#fff;border:1px solid var(--linha);padding:12px 18px 10px;font-size:24px;box-shadow:0 10px 18px -12px rgba(43,33,64,.4)}
+.b1{left:-22px;top:66%;transform:rotate(-3deg);max-width:220px}
+.b1 .fita{width:70px;margin-left:-35px;background:rgba(162,59,219,.28);height:24px}
+.ramo{position:absolute;right:-6px;top:4px;width:84px;transform:rotate(18deg)}
+
+/* como posso ajudar */
+.titulo-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:44px}
+.titulo-sec .lead{margin:0}
+.servicos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.serv{background:#fff;padding:28px 28px 22px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 20px;border:1px solid var(--linha);border-radius:4px}
+.serv svg{grid-row:span 2;width:56px;height:56px;color:var(--roxo)}
+.serv:nth-child(2n) svg{color:var(--verde)}
+.serv h3{align-self:end;margin-bottom:6px}
+.serv p{color:var(--suave);margin:0}
+
+/* diferencial */
+.dif .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.dif .texto p{color:var(--suave)}
+.dif .texto h2{margin-bottom:22px}
+.sinais{background:var(--papel);padding:30px 32px 24px;position:relative;transform:rotate(-.6deg)}
+.sinais .fita{background:rgba(162,59,219,.25)}
+.sinais h3{margin-bottom:14px}
+.sinais ul{list-style:none;padding:0;margin:0 0 10px}
+.sinais li{position:relative;padding-left:24px;margin-bottom:9px}
+.sinais li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--verde-cl)}
+.sinais .mao{font-size:25px;margin:6px 0 0}
+
+/* como funciona */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;position:relative}
+.passos::before{content:"";position:absolute;left:28px;right:28px;top:27px;border-top:2px dotted #c9b0dc}
+.passos li{position:relative}
+.passos .n{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--roxo);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:26px;color:var(--roxo);margin-bottom:16px;position:relative}
+.passos h3{font-size:21px;margin-bottom:8px}
+.passos p{color:var(--suave);font-size:16px;margin:0}
+
+/* material gratuito */
+.material .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
+.livro{max-width:300px;margin:0 auto;position:relative;padding-top:10px}
+.livro .polaroid{padding:12px 12px 52px;transform:rotate(-2.5deg)}
+.livro .polaroid img{width:100%;aspect-ratio:496/702;object-fit:cover}
+.material h2{margin-bottom:18px}
+.material ul{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;color:var(--suave)}
+.material li{padding-left:24px;position:relative}
+.material li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--roxo)}
+
+/* dúvidas */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px)}
+.faq .mao{font-size:27px;margin-top:16px}
+.p2{max-width:300px;margin-top:34px;padding-bottom:16px;transform:rotate(-2deg)}
+.p2 img{width:100%;aspect-ratio:4/5;object-fit:cover}
+details{border-bottom:1px solid var(--linha)}
+details:first-child{border-top:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 2px;font-weight:800;font-size:18px;color:var(--ink);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--roxo);border-bottom:2.5px solid var(--roxo);transform:rotate(45deg);transition:transform .2s;margin-right:6px}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{color:var(--suave);padding:0 2px 8px}
+
+/* onde atendo */
+.onde .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
+.p3{transform:rotate(-1.5deg);max-width:560px}
+.p3 img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.onde h2{margin-bottom:24px}
+.local{border-left:3px solid var(--verde-cl);padding:2px 0 2px 20px;margin-bottom:22px}
+.local h3{font-size:22px;margin-bottom:6px}
+.local p{color:var(--suave);margin-bottom:8px}
+.link{font-weight:800;color:var(--roxo-esc)}
+.link:hover{color:var(--roxo)}
+.nota-onde{font-size:27px;margin:0}
+
+/* contato */
+.contato{background:linear-gradient(150deg,#5B2A9E 0%,#6a4fc0 55%,#1E9A8B 100%);color:#fff}
+.contato .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px 70px;align-items:center}
+.contato h2{color:#fff;margin-bottom:16px}
+.contato .lead{color:rgba(255,255,255,.88)}
+.contato .btn-p{background:#fff;color:var(--roxo-esc)}
+.contato .btn-p:hover{background:var(--verde-cl);color:var(--ink)}
+.contato .btn-s{border-color:#fff;color:#fff}
+.contato .btn-s:hover{background:#fff;color:var(--roxo-esc)}
+.cartao{background:#fff;color:var(--ink);padding:28px 30px 24px;transform:rotate(1.2deg);position:relative;box-shadow:0 18px 34px -18px rgba(0,0,0,.45)}
+.cartao dl{margin:0;display:grid;gap:14px}
+.cartao dt{font-size:14px;font-weight:700;color:var(--verde-esc)}
+.cartao dd{margin:0;font-weight:700;font-size:18px}
+.cartao dd a{text-decoration:none;color:var(--roxo-esc)}
+.cartao dd a:hover{text-decoration:underline}
+
+footer{padding:34px max(5vw,18px);border-top:1px solid var(--linha)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--suave)}
+footer img{height:54px;width:auto}
+
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:transform .2s}
+.zap:hover{transform:scale(1.07)}
+.zap svg{width:32px;height:32px;color:#fff}
+
+@media(max-width:900px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .hero .wrap,.dif .wrap,.material .wrap,.faq .wrap,.onde .wrap,.contato .wrap,.titulo-sec{grid-template-columns:minmax(0,1fr)}
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passos::before{display:none}
+  .colagem{max-width:380px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .servicos,.passos,.material ul{grid-template-columns:minmax(0,1fr)}
+  .serv{grid-template-columns:44px minmax(0,1fr);padding:22px 20px 18px}
+  .serv svg{width:44px;height:44px}
+  .acoes .btn{width:100%}
+  .nav .marca img{height:38px}
+  .colagem{max-width:320px}
+  .b1{top:54%;left:-10px;font-size:21px;max-width:190px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-ramo" viewBox="0 0 80 120"><g fill="none" stroke="#1E9A8B" stroke-width="2.4" stroke-linecap="round"><path d="M40 118C38 80 42 45 52 6"/></g><g fill="#34C9B6" opacity=".85"><path d="M41 95c-14-2-22-10-24-20 12 0 21 8 24 20Z"/><path d="M42 74c13-3 21-11 22-22-12 1-20 9-22 22Z"/><path d="M44 55c-12-3-19-11-19-21 11 1 18 9 19 21Z"/><path d="M47 34c10-4 15-12 15-21-10 2-15 10-15 21Z"/></g></symbol>
+</svg>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Gessica Sayuri, início"><img src="logo-cor.png" alt="Gessica Sayuri"></a>
+    <ul>
+      <li><a href="#ajuda">Como posso ajudar</a></li>
+      <li><a href="#diferencial">Diferencial</a></li>
+      <li><a href="#funciona">Como funciona</a></li>
+      <li><a href="#material">Material gratuito</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+      <li><a href="#onde">Onde atendo</a></li>
+    </ul>
+    <a class="btn btn-p" href="#contato">Agendar</a>
+  </div>
+</nav>
+
+<header id="inicio" class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="ola">Olá, eu sou a Gessica Sayuri</p>
+      <h1>Psicóloga e Neuropsicóloga Infantojuvenil</h1>
+      <p class="lead">Cuido de crianças e adolescentes e caminho junto com as suas famílias. Meu trabalho é entender como cada criança pensa, aprende e sente, para que ela e os pais encontrem caminhos mais leves no dia a dia.</p>
+      <p class="frase mao">Cada criança tem o seu tempo. A gente aprende a respeitar e a cuidar dele.</p>
+      <div class="acoes">
+        <a class="btn btn-p" href="https://wa.me/5535997713617?text=Ol%C3%A1%2C%20Gessica!%20Gostaria%20de%20saber%20mais%20sobre%20o%20atendimento." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-s" href="#ajuda">Conhecer o atendimento</a>
+      </div>
+    </div>
+    <div class="colagem">
+      <svg class="ramo"><use href="#i-ramo"/></svg>
+      <div class="polaroid p1">
+        <span class="fita"></span>
+        <div class="foto"><img src="foto-retrato.jpg" alt="Gessica Sayuri sorrindo"></div>
+        <span class="leg mao">cuidar também é escutar</span>
+      </div>
+      <div class="bilhete b1 mao" aria-hidden="true"><span class="fita"></span>crianças, adolescentes e suas famílias</div>
+    </div>
+  </div>
+</header>
+
+<section id="ajuda" class="band pontilhado">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <h2>Como posso ajudar a sua família</h2>
+      <p class="lead">Cada atendimento começa por uma escuta cuidadosa dos pais e da criança. A partir dela, definimos juntos o melhor caminho.</p>
+    </div>
+    <div class="servicos">
+      <article class="serv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="17" r="7"/><path d="M10 46c0-9 5-15 12-15s12 6 12 15"/><path d="M36 22c7 0 12 5 12 11 0 3-1 5-3 7l1 6-6-3c-1 0-3 1-4 1"/></svg>
+        <h3>Psicoterapia infantil</h3>
+        <p>Pelo brincar, a criança expressa o que ainda não consegue dizer em palavras. Juntos, trabalhamos emoções, comportamento e relações.</p>
+      </article>
+      <article class="serv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7h-4a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z"/><path d="M42 22h4a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-2v6l-7-6h-7"/><path d="M15 25h18M15 30h11"/></svg>
+        <h3>Psicoterapia de adolescentes</h3>
+        <p>Um espaço seguro para falar de ansiedade, autoestima, relações, escola e das mudanças dessa fase, com respeito à autonomia do adolescente.</p>
+      </article>
+      <article class="serv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8c-10 0-17 7-17 16 0 5 2 8 4 11v13h15v-6h5c3 0 5-2 5-5v-6l5-2-5-8c-1-8-4-13-12-13Z"/><circle cx="29" cy="23" r="4.5"/><path d="M29 15v3M29 28v3M21 23h3M34 23h3"/></svg>
+        <h3>Avaliação neuropsicológica</h3>
+        <p>Investiga atenção, memória, linguagem, aprendizagem e comportamento. Ajuda a esclarecer hipóteses como TDAH, TEA e dificuldades escolares, e orienta família e escola.</p>
+      </article>
+      <article class="serv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="14" r="5"/><circle cx="40" cy="14" r="5"/><circle cx="28" cy="30" r="4"/><path d="M8 42c0-8 3-14 8-14s7 3 8 6M48 42c0-8-3-14-8-14s-7 3-8 6M21 48c0-5 3-9 7-9s7 4 7 9"/></svg>
+        <h3>Orientação parental</h3>
+        <p>Encontros com os pais para lidar com limites, rotina, telas, birras e conflitos, com estratégias possíveis para a realidade da sua casa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="diferencial" class="band dif">
+  <div class="wrap">
+    <div class="texto">
+      <h2>O olhar da neuropsicologia no cuidado com a criança</h2>
+      <p>Muitas vezes, o que parece desobediência, desatenção ou “falta de interesse” tem relação com a forma como a criança processa informações, organiza o tempo e lida com as emoções.</p>
+      <p>Como neuropsicóloga, olho para esse funcionamento com atenção. Isso permite compreender o que está por trás do comportamento e construir um cuidado que faz sentido para aquela criança, e não uma receita pronta.</p>
+      <p>A família faz parte do processo. Pais orientados e acolhidos conseguem sustentar, em casa, o que é trabalhado no consultório.</p>
+    </div>
+    <aside class="sinais">
+      <span class="fita"></span>
+      <h3>Quando vale procurar ajuda?</h3>
+      <ul>
+        <li>Dificuldades de atenção, memória ou aprendizagem</li>
+        <li>Mudanças de comportamento que preocupam a família ou a escola</li>
+        <li>Medos, ansiedade ou tristeza que não passam</li>
+        <li>Crises de raiva frequentes e intensas</li>
+        <li>Dificuldade de se relacionar com outras crianças</li>
+        <li>Suspeita de TDAH, TEA ou outras condições do neurodesenvolvimento</li>
+      </ul>
+      <p class="mao">buscar ajuda também é cuidar.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="funciona" class="band pontilhado">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <h2>Como funciona o atendimento</h2>
+      <p class="lead">Um caminho construído com calma, em parceria com a família.</p>
+    </div>
+    <ol class="passos">
+      <li><span class="n">1</span><h3>Primeiro contato</h3><p>Você me chama no WhatsApp, conta um pouco do que está acontecendo e combinamos um horário.</p></li>
+      <li><span class="n">2</span><h3>Conversa com os pais</h3><p>Um encontro só com os responsáveis para entender a história da criança, a rotina e as principais preocupações.</p></li>
+      <li><span class="n">3</span><h3>Encontros com a criança</h3><p>Sessões com a criança ou o adolescente, com recursos lúdicos e adequados à idade.</p></li>
+      <li><span class="n">4</span><h3>Devolutivas e orientação</h3><p>Momentos regulares com a família para compartilhar percepções e alinhar os próximos passos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="material" class="band material">
+  <div class="wrap">
+    <div class="livro">
+      <div class="polaroid">
+        <span class="fita"></span>
+        <img src="capa-guia.jpg" alt="Capa do e-book Guia de Férias para Pais">
+        <span class="leg mao">um presente para a sua família</span>
+      </div>
+    </div>
+    <div>
+      <p class="ola mao" style="font-size:26px;margin:0 0 6px">material gratuito</p>
+      <h2>Guia de Férias para Pais</h2>
+      <p class="lead">Um e-book com ideias simples para atravessar as férias com mais leveza, menos tela e mais tempo junto.</p>
+      <ul>
+        <li>Rotina leve para os dias livres</li>
+        <li>Combinados de tela por idade</li>
+        <li>Brincadeiras de 0 a 11 anos ou mais</li>
+        <li>Tédio, birras e briga entre irmãos</li>
+        <li>Volta às aulas sem sustos</li>
+        <li>Páginas para imprimir</li>
+      </ul>
+      <a class="btn btn-p" href="guia-de-ferias.pdf" target="_blank" rel="noopener">Baixar o guia em PDF</a>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" class="band faq pontilhado">
+  <div class="wrap">
+    <div>
+      <h2>Dúvidas frequentes</h2>
+      <p class="mao">não encontrou a sua? me chama no WhatsApp.</p>
+      <div class="polaroid p2">
+        <span class="fita"></span>
+        <img src="foto-sorriso.jpg" alt="Gessica Sayuri conversando, sorrindo">
+      </div>
+    </div>
+    <div>
+      <details open>
+        <summary>A partir de que idade a criança pode ser atendida?</summary>
+        <p>Atendo crianças a partir dos 5 anos e adolescentes. Para os pais de crianças menores, ofereço orientação parental sobre o desenvolvimento e o dia a dia da família.</p>
+      </details>
+      <details>
+        <summary>Os pais participam das sessões?</summary>
+        <p>Sim, de forma planejada. Há encontros só com os responsáveis no início e devolutivas ao longo do processo. As sessões com a criança costumam ser individuais, para que ela tenha o seu próprio espaço.</p>
+      </details>
+      <details>
+        <summary>O que é a avaliação neuropsicológica e quando ela é indicada?</summary>
+        <p>É um processo com entrevistas, testes padronizados e atividades que investigam funções como atenção, memória, linguagem, raciocínio e comportamento. É indicada quando há dificuldades escolares, suspeita de TDAH, TEA ou outras questões do neurodesenvolvimento. Ao final, a família recebe uma devolutiva e um laudo com orientações.</p>
+      </details>
+      <details>
+        <summary>O que meu filho fala na sessão é contado para os pais?</summary>
+        <p>O sigilo é um princípio do Código de Ética do Psicólogo. Com crianças e adolescentes, os pais recebem as orientações necessárias para ajudar em casa, sem que a confiança da criança seja quebrada. Situações de risco são sempre comunicadas aos responsáveis.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo dura uma sessão?</summary>
+        <p>Cada sessão dura 50 minutos.</p>
+      </details>
+      <details>
+        <summary>O atendimento é presencial ou online?</summary>
+        <p>Os dois. O atendimento presencial acontece na Clínica Sayuri, no centro de Paraisópolis (MG). O online é feito por videochamada, em um ambiente seguro e sigiloso.</p>
+      </details>
+      <details>
+        <summary>Atende por convênio?</summary>
+        <p>Não atendo por convênio, mas forneço os documentos necessários para que você solicite o reembolso ao seu plano de saúde. O valor reembolsado depende das regras de cada plano.</p>
+      </details>
+      <details>
+        <summary>Como faço para agendar?</summary>
+        <p>É só me chamar no WhatsApp. Conversamos sobre o que está acontecendo, tiro suas dúvidas sobre o processo e encontramos o melhor horário para a primeira conversa.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="onde" class="band onde">
+  <div class="wrap">
+    <div class="polaroid p3">
+      <span class="fita"></span>
+      <img src="foto-clinica.jpg" alt="Gessica Sayuri na Clínica Sayuri">
+      <span class="leg mao">Clínica Sayuri, Paraisópolis (MG)</span>
+    </div>
+    <div>
+      <h2>Onde atendo</h2>
+      <div class="local">
+        <h3>Presencial</h3>
+        <p>Clínica Sayuri<br>Rua Dr. Valter Lima Brandão, 333, Centro<br>Paraisópolis, MG</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Dr.%20Valter%20Lima%20Brand%C3%A3o%2C%20333%2C%20Centro%2C%20Parais%C3%B3polis%20MG" target="_blank" rel="noopener">Ver no mapa</a>
+      </div>
+      <div class="local">
+        <h3>Online</h3>
+        <p>Por videochamada, para famílias de qualquer cidade, com o mesmo cuidado e sigilo do consultório.</p>
+      </div>
+      <p class="mao nota-onde">sessões de 50 minutos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="band contato">
+  <div class="wrap">
+    <div>
+      <h2>Vamos conversar?</h2>
+      <p class="lead">Se algo no comportamento, nas emoções ou na aprendizagem do seu filho tem preocupado você, dar o primeiro passo já é um cuidado.</p>
+      <div class="acoes" style="margin-top:26px">
+        <a class="btn btn-p" href="https://wa.me/5535997713617?text=Ol%C3%A1%2C%20Gessica!%20Gostaria%20de%20saber%20mais%20sobre%20o%20atendimento." target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg>Conversar no WhatsApp</a>
+        <a class="btn btn-s" href="https://www.instagram.com/psico.gessicasayuri/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@psico.gessicasayuri</a>
+      </div>
+    </div>
+    <div class="cartao">
+      <span class="fita"></span>
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5535997713617" target="_blank" rel="noopener">(35) 99771-3617</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/psico.gessicasayuri/" target="_blank" rel="noopener">@psico.gessicasayuri</a></dd></div>
+        <div><dt>Onde atendo</dt><dd>Clínica Sayuri, Paraisópolis (MG), e online</dd></div>
+        <div><dt>Registro profissional</dt><dd>CRP 04/72215</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-cor.png" alt="Gessica Sayuri">
+    <span>Gessica Sayuri · Psicóloga e Neuropsicóloga Infantojuvenil · CRP 04/72215</span>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5535997713617?text=Ol%C3%A1%2C%20Gessica!%20Gostaria%20de%20saber%20mais%20sobre%20o%20atendimento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
+
+</body>
+</html>
